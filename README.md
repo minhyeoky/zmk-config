@@ -36,6 +36,8 @@ MANAGE top row left: `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2). Hom
 
 Pairing: select a profile, then pair from the host. To forget the current profile's host, use `BT_CLR` on DANGER (left, A position).
 
+Caps Word: hold one Shift and press the other. Letters, numbers, `-`, `_`, Backspace and Delete keep it on; any other key (Space, Enter, ...) ends it.
+
 ## Differences from the QMK keymap
 
 - The 4 ex2 keys are gone (42 keys). KVM_TOGGLE becomes BT profile + platform switching. SEC_PW moves to NAV Y. KVM_BEEP_OFF is dropped.
@@ -45,3 +47,4 @@ Pairing: select a profile, then pair from the host. To forget the current profil
 - Unused QMK keycodes (BRACKET_COMPLETE, VIM_CNEXT/CPREV, SEC_ID) are not ported.
 - Brightness sends consumer Brightness Up/Down instead of QMK's Scroll Lock/Pause aliases (macOS handles them natively). Sleep sends consumer Sleep (`C_SLEEP`); whether the hosts act on it is untested.
 - Combos fire only from BASE/BASE_W, so `,`+`.` while holding Space types `,.` instead of `]`.
+- Caps Word ignores modifiers, so the mac input-source key (RGUI) does not end it. The win one (`LANG1`) does.
