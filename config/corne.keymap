@@ -17,6 +17,10 @@
  *
  *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone.
  *
+ *   Phone: BASE_P is BASE with one change. The right thumb input-source key
+ *   sends Ctrl+Space, the iOS shortcut for the next input language. On the
+ *   mac the same key sends RGUI, which the host remaps to F18.
+ *
  * Keys the 42-key board has no room for (the QMK ex2 column):
  *   KVM_TOGGLE   -> &pc_mac / &pc_win on MANAGE (the KVM hotkey cannot reach
  *                   a Bluetooth keyboard, so the keyboard switches itself)
@@ -32,11 +36,12 @@
 
 #define BASE    0
 #define BASE_W  1
-#define SYMBOL  2
-#define NAV     3
-#define NAV_W   4
-#define MANAGE  5
-#define DANGER  6
+#define BASE_P  2
+#define SYMBOL  3
+#define NAV     4
+#define NAV_W   5
+#define MANAGE  6
+#define DANGER  7
 
 #if __has_include("secrets.dtsi")
 #include "secrets.dtsi"
@@ -88,14 +93,14 @@
     combos {
         compatible = "zmk,combos";
         // QMK COMBO_TERM 20. Positions: 0-11 top row, 12-23 home, 24-35 bottom, 36-41 thumbs.
-        jk_enter { timeout-ms = <20>; key-positions = <19 20>; bindings = <&kp RET>;   layers = <BASE BASE_W>; };
-        ui_minus { timeout-ms = <20>; key-positions = <7 8>;   bindings = <&kp MINUS>; layers = <BASE BASE_W>; };
-        io_equal { timeout-ms = <20>; key-positions = <8 9>;   bindings = <&kp EQUAL>; layers = <BASE BASE_W>; };
-        mc_lbkt  { timeout-ms = <20>; key-positions = <31 32>; bindings = <&kp LBKT>;  layers = <BASE BASE_W>; };
-        cd_rbkt  { timeout-ms = <20>; key-positions = <32 33>; bindings = <&kp RBKT>;  layers = <BASE BASE_W>; };
-        df_esc   { timeout-ms = <20>; key-positions = <15 16>; bindings = <&kp ESC>;   layers = <BASE BASE_W>; };
-        kl_colon { timeout-ms = <20>; key-positions = <20 21>; bindings = <&kp COLON>; layers = <BASE BASE_W>; };
-        nm_b     { timeout-ms = <20>; key-positions = <30 31>; bindings = <&kp B>;     layers = <BASE BASE_W>; };
+        jk_enter { timeout-ms = <20>; key-positions = <19 20>; bindings = <&kp RET>;   layers = <BASE BASE_W BASE_P>; };
+        ui_minus { timeout-ms = <20>; key-positions = <7 8>;   bindings = <&kp MINUS>; layers = <BASE BASE_W BASE_P>; };
+        io_equal { timeout-ms = <20>; key-positions = <8 9>;   bindings = <&kp EQUAL>; layers = <BASE BASE_W BASE_P>; };
+        mc_lbkt  { timeout-ms = <20>; key-positions = <31 32>; bindings = <&kp LBKT>;  layers = <BASE BASE_W BASE_P>; };
+        cd_rbkt  { timeout-ms = <20>; key-positions = <32 33>; bindings = <&kp RBKT>;  layers = <BASE BASE_W BASE_P>; };
+        df_esc   { timeout-ms = <20>; key-positions = <15 16>; bindings = <&kp ESC>;   layers = <BASE BASE_W BASE_P>; };
+        kl_colon { timeout-ms = <20>; key-positions = <20 21>; bindings = <&kp COLON>; layers = <BASE BASE_W BASE_P>; };
+        nm_b     { timeout-ms = <20>; key-positions = <30 31>; bindings = <&kp B>;     layers = <BASE BASE_W BASE_P>; };
     };
 
     macros {
@@ -112,7 +117,7 @@
         phone: phone {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2>, <&to BASE>;
+            bindings = <&bt BT_SEL 2>, <&to BASE_P>;
         };
         slack_link: slack_link {
             compatible = "zmk,behavior-macro";
@@ -147,6 +152,16 @@
    &sk LGUI  &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
    &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
                      &trans &sk LCTRL &lt NAV_W RET     &trans &trans &kp LANG1
+            >;
+        };
+
+        base_p {
+            display-name = "PHONE";
+            bindings = <
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans               &trans &trans &kp LC(SPACE)
             >;
         };
 

@@ -26,13 +26,16 @@ Once the firmware runs, the DANGER layer also has `&bootloader` (left: Q positio
 |---|---|---|
 | 0 | BASE (MAC) | default |
 | 1 | BASE_W (WIN) | `&pc_win` / `&tog BASE_W` |
-| 2 | SYMBOL | hold Space |
-| 3 | NAV | hold Enter (mac) |
-| 4 | NAV_W | hold Enter (win) |
-| 5 | MANAGE | NAV + left pinky bottom |
-| 6 | DANGER | MANAGE + right pinky bottom |
+| 2 | BASE_P (PHONE) | `&phone` |
+| 3 | SYMBOL | hold Space |
+| 4 | NAV | hold Enter (mac) |
+| 5 | NAV_W | hold Enter (win) |
+| 6 | MANAGE | NAV + left pinky bottom |
+| 7 | DANGER | MANAGE + right pinky bottom |
 
 MANAGE top row left: `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2). Home row outer left: mac/win toggle without switching the profile.
+
+Input source key (right thumb, outer): RGUI on mac (the host remaps it to F18), `LANG1` on win, Ctrl+Space on the phone (BASE_P).
 
 Pairing: select a profile, then pair from the host. To forget the current profile's host, use `BT_CLR` on DANGER (left, A position).
 
