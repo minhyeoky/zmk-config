@@ -35,7 +35,7 @@ Once the firmware runs, the DANGER layer also has `&bootloader` (left: Q positio
 
 MANAGE top row left: `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2). Home row outer left: mac/win toggle without switching the profile.
 
-Input source key (right thumb, outer): RGUI on mac (the host remaps it to F18), `LANG1` on win, Ctrl+Space on the phone (BASE_P).
+Input source key (right thumb, outer): RGUI on mac (the host remaps it to F18), `LANG1` on win, Caps Lock on the phone (BASE_P; needs iOS Hardware Keyboard > Caps Lock language switch on).
 
 Pairing: select a profile, then pair from the host. To forget the current profile's host, use `BT_CLR` on DANGER (left, A position).
 

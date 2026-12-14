@@ -18,8 +18,9 @@
  *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone.
  *
  *   Phone: BASE_P is BASE with one change. The right thumb input-source key
- *   sends Ctrl+Space, the iOS shortcut for the next input language. On the
- *   mac the same key sends RGUI, which the host remaps to F18.
+ *   sends Caps Lock, which iOS uses to switch to and from English when
+ *   Hardware Keyboard > Caps Lock language switch is on. On the mac the same
+ *   key sends RGUI, which the host remaps to F18.
  *
  * Keys the 42-key board has no room for (the QMK ex2 column):
  *   KVM_TOGGLE   -> &pc_mac / &pc_win on MANAGE (the KVM hotkey cannot reach
@@ -161,7 +162,7 @@
    &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
    &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
    &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
-                     &trans &trans &trans               &trans &trans &kp LC(SPACE)
+                     &trans &trans &trans               &trans &trans &kp CAPS
             >;
         };
 
