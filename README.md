@@ -28,12 +28,22 @@ Once the firmware runs, the DANGER layer also has `&bootloader` (left: Q positio
 | 1 | BASE_W (WIN) | `&pc_win` / `&tog BASE_W` |
 | 2 | BASE_P (iOS) | `&phone` / `&ipad` |
 | 3 | SYMBOL | hold Space |
-| 4 | NAV | hold Enter (mac) |
+| 4 | NAV | hold Enter (mac, iOS) |
 | 5 | NAV_W | hold Enter (win) |
 | 6 | MANAGE | NAV + left pinky bottom |
 | 7 | DANGER | MANAGE + right pinky bottom |
 
-MANAGE top row left: `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2). Home row: `PC3 mac` (BT 4) on D · `iPad` (BT 3) on F. Home row outer left: mac/win toggle without switching the profile.
+Device keys on MANAGE (each selects the Bluetooth profile and the base layer):
+
+| Position | Macro | Host | BT profile | Base layer |
+|---|---|---|---|---|
+| Q | `&pc_mac` | PC1 (mac) | 0 | BASE |
+| W | `&pc_win` | PC2 (win) | 1 | BASE_W |
+| E | `&phone` | phone | 2 | BASE_P |
+| F | `&ipad` | iPad | 3 | BASE_P |
+| D | `&mac2` | PC3 (mac) | 4 | BASE |
+
+Home row outer left on MANAGE: mac/win toggle without switching the profile. Use it from BASE or BASE_W only; it does not leave BASE_P.
 
 Input source key (right thumb, outer): RGUI on mac (the host remaps it to F18), `LANG1` on win, Caps Lock on the phone and the iPad (BASE_P; needs Hardware Keyboard > Caps Lock language switch on).
 
@@ -44,10 +54,10 @@ Caps Word: hold one Shift and press the other. Letters, numbers, `-`, `_`, Backs
 ## Differences from the QMK keymap
 
 - The 4 ex2 keys are gone (42 keys). KVM_TOGGLE becomes BT profile + platform switching. SEC_PW moves to NAV Y. KVM_BEEP_OFF is dropped.
-- The platform is not persisted across power cycles; the BT profile is. After a reboot on the win PC, press `PC2 win` once.
+- The platform is not persisted across power cycles; the BT profile is. After the keyboard restarts (power cycle or wake from deep sleep) on the win PC, the phone or the iPad, press that device's key once.
 - No RGB (the board has none), so the RGB keys on MANAGE are removed.
 - `ONESHOT_TAP_TOGGLE` has no ZMK equivalent.
 - Unused QMK keycodes (BRACKET_COMPLETE, VIM_CNEXT/CPREV, SEC_ID) are not ported.
 - Brightness sends consumer Brightness Up/Down instead of QMK's Scroll Lock/Pause aliases (macOS handles them natively). Sleep sends consumer Sleep (`C_SLEEP`); whether the hosts act on it is untested.
-- Combos fire only from BASE/BASE_W, so `,`+`.` while holding Space types `,.` instead of `]`.
-- Caps Word ignores modifiers, so the mac input-source key (RGUI) does not end it. The win one (`LANG1`) does.
+- Combos fire only from the base layers (BASE, BASE_W, BASE_P), so `,`+`.` while holding Space types `,.` instead of `]`.
+- Caps Word ignores modifiers, so the mac input-source key (RGUI) does not end it. The win one (`LANG1`) and the iOS one (Caps Lock) do.

@@ -11,12 +11,13 @@
  *   NAV_W only, so NAV_W cannot fall through to NAV).
  *
  *   The PC is picked by Bluetooth profile, and the profile and the platform
- *   are the same fact: &pc_mac / &pc_win select the profile and the layer in
- *   one press. Layers are not persisted across power cycles while the profile
- *   is, so after a reboot on the win PC press &pc_win (or &tog BASE_W) once.
+ *   are the same fact: &pc_mac, &pc_win, &phone, &ipad and &mac2 each select the
+ *   profile and the layer in one press. The profile is persisted and the layer
+ *   is not, so after the keyboard restarts (power cycle or wake from deep
+ *   sleep) on a host that needs BASE_W or BASE_P, press that host's key once.
  *
  *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone, 3 = iPad,
- *   4 = PC3 (mac). All five slots are taken.
+ *   4 = PC3 (mac, &mac2). All five slots are taken.
  *
  *   Phone and iPad: BASE_P is BASE with one change. The right thumb
  *   input-source key sends Caps Lock, which iOS and iPadOS use to switch to
