@@ -15,7 +15,8 @@
  *   one press. Layers are not persisted across power cycles while the profile
  *   is, so after a reboot on the win PC press &pc_win (or &tog BASE_W) once.
  *
- *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone, 3 = iPad.
+ *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone, 3 = iPad,
+ *   4 = PC3 (mac). All five slots are taken.
  *
  *   Phone and iPad: BASE_P is BASE with one change. The right thumb
  *   input-source key sends Caps Lock, which iOS and iPadOS use to switch to
@@ -125,6 +126,11 @@
             #binding-cells = <0>;
             bindings = <&bt BT_SEL 3>, <&to BASE_P>;
         };
+        mac2: mac2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 4>, <&to BASE>;
+        };
         slack_link: slack_link {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -204,7 +210,7 @@
         manage {
             display-name = "MGMT";
             bindings = <
-   &none           &pc_mac &pc_win &phone &ipad &none            &none  &none        &kp C_BRI_DN &kp C_BRI_UP &none &kp C_SLEEP
+   &mac2           &pc_mac &pc_win &phone &ipad &none            &none  &none        &kp C_BRI_DN &kp C_BRI_UP &none &kp C_SLEEP
    &tog BASE_W     &none   &none   &none  &none &none            &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none &none
    &none           &none   &none   &none  &none &none            &none  &none        &kp C_PP     &none        &none &mo DANGER
                                    &none  &none &none      &none &none &none

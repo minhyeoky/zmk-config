@@ -24,7 +24,7 @@ Once the firmware runs, the DANGER layer also has `&bootloader` (left: Q positio
 
 | # | Name | Reached by |
 |---|---|---|
-| 0 | BASE (MAC) | default |
+| 0 | BASE (MAC) | default, `&pc_mac` / `&mac2` |
 | 1 | BASE_W (WIN) | `&pc_win` / `&tog BASE_W` |
 | 2 | BASE_P (iOS) | `&phone` / `&ipad` |
 | 3 | SYMBOL | hold Space |
@@ -33,7 +33,7 @@ Once the firmware runs, the DANGER layer also has `&bootloader` (left: Q positio
 | 6 | MANAGE | NAV + left pinky bottom |
 | 7 | DANGER | MANAGE + right pinky bottom |
 
-MANAGE top row left: `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2) · `iPad` (BT 3). Home row outer left: mac/win toggle without switching the profile.
+MANAGE top row left: `PC3 mac` (BT 4) · `PC1 mac` (BT 0) · `PC2 win` (BT 1) · `phone` (BT 2) · `iPad` (BT 3). Home row outer left: mac/win toggle without switching the profile.
 
 Input source key (right thumb, outer): RGUI on mac (the host remaps it to F18), `LANG1` on win, Caps Lock on the phone and the iPad (BASE_P; needs Hardware Keyboard > Caps Lock language switch on).
 
