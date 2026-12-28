@@ -11,11 +11,18 @@
  *   NAV_W only, so NAV_W cannot fall through to NAV).
  *
  *   The PC is picked by Bluetooth profile, and the profile and the platform
- *   are the same fact: &pc_mac / &pc_win select the profile and the layer in
- *   one press. Layers are not persisted across power cycles while the profile
- *   is, so after a reboot on the win PC press &pc_win (or &tog BASE_W) once.
+ *   are the same fact: &pc_mac, &pc_win, &phone, &ipad and &mac2 each select the
+ *   profile and the layer in one press. The profile is persisted and the layer
+ *   is not, so after the keyboard restarts (power cycle or wake from deep
+ *   sleep) on a host that needs BASE_W or BASE_P, press that host's key once.
  *
- *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone.
+ *   Profiles: 0 = PC1 (mac), 1 = PC2 (win), 2 = phone, 3 = iPad,
+ *   4 = PC3 (mac, &mac2). All five slots are taken.
+ *
+ *   Phone and iPad: BASE_P is BASE with one change. The right thumb
+ *   input-source key sends Caps Lock, which iOS and iPadOS use to switch to
+ *   and from English when Hardware Keyboard > Caps Lock language switch is
+ *   on. On the mac the same key sends RGUI, which the host remaps to F18.
  *
  * Keys the 42-key board has no room for (the QMK ex2 column):
  *   KVM_TOGGLE   -> &pc_mac / &pc_win on MANAGE (the KVM hotkey cannot reach
@@ -32,11 +39,12 @@
 
 #define BASE    0
 #define BASE_W  1
-#define SYMBOL  2
-#define NAV     3
-#define NAV_W   4
-#define MANAGE  5
-#define DANGER  6
+#define BASE_P  2
+#define SYMBOL  3
+#define NAV     4
+#define NAV_W   5
+#define MANAGE  6
+#define DANGER  7
 
 #if __has_include("secrets.dtsi")
 #include "secrets.dtsi"
@@ -88,14 +96,14 @@
     combos {
         compatible = "zmk,combos";
         // QMK COMBO_TERM 20. Positions: 0-11 top row, 12-23 home, 24-35 bottom, 36-41 thumbs.
-        jk_enter { timeout-ms = <20>; key-positions = <19 20>; bindings = <&kp RET>;   layers = <BASE BASE_W>; };
-        ui_minus { timeout-ms = <20>; key-positions = <7 8>;   bindings = <&kp MINUS>; layers = <BASE BASE_W>; };
-        io_equal { timeout-ms = <20>; key-positions = <8 9>;   bindings = <&kp EQUAL>; layers = <BASE BASE_W>; };
-        mc_lbkt  { timeout-ms = <20>; key-positions = <31 32>; bindings = <&kp LBKT>;  layers = <BASE BASE_W>; };
-        cd_rbkt  { timeout-ms = <20>; key-positions = <32 33>; bindings = <&kp RBKT>;  layers = <BASE BASE_W>; };
-        df_esc   { timeout-ms = <20>; key-positions = <15 16>; bindings = <&kp ESC>;   layers = <BASE BASE_W>; };
-        kl_colon { timeout-ms = <20>; key-positions = <20 21>; bindings = <&kp COLON>; layers = <BASE BASE_W>; };
-        nm_b     { timeout-ms = <20>; key-positions = <30 31>; bindings = <&kp B>;     layers = <BASE BASE_W>; };
+        jk_enter { timeout-ms = <20>; key-positions = <19 20>; bindings = <&kp RET>;   layers = <BASE BASE_W BASE_P>; };
+        ui_minus { timeout-ms = <20>; key-positions = <7 8>;   bindings = <&kp MINUS>; layers = <BASE BASE_W BASE_P>; };
+        io_equal { timeout-ms = <20>; key-positions = <8 9>;   bindings = <&kp EQUAL>; layers = <BASE BASE_W BASE_P>; };
+        mc_lbkt  { timeout-ms = <20>; key-positions = <31 32>; bindings = <&kp LBKT>;  layers = <BASE BASE_W BASE_P>; };
+        cd_rbkt  { timeout-ms = <20>; key-positions = <32 33>; bindings = <&kp RBKT>;  layers = <BASE BASE_W BASE_P>; };
+        df_esc   { timeout-ms = <20>; key-positions = <15 16>; bindings = <&kp ESC>;   layers = <BASE BASE_W BASE_P>; };
+        kl_colon { timeout-ms = <20>; key-positions = <20 21>; bindings = <&kp COLON>; layers = <BASE BASE_W BASE_P>; };
+        nm_b     { timeout-ms = <20>; key-positions = <30 31>; bindings = <&kp B>;     layers = <BASE BASE_W BASE_P>; };
     };
 
     macros {
@@ -112,7 +120,17 @@
         phone: phone {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2>, <&to BASE>;
+            bindings = <&bt BT_SEL 2>, <&to BASE_P>;
+        };
+        ipad: ipad {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 3>, <&to BASE_P>;
+        };
+        mac2: mac2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 4>, <&to BASE>;
         };
         slack_link: slack_link {
             compatible = "zmk,behavior-macro";
@@ -150,6 +168,16 @@
             >;
         };
 
+        base_p {
+            display-name = "iOS";
+            bindings = <
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+   &trans    &trans &trans &trans &trans &trans             &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans               &trans &trans &kp CAPS
+            >;
+        };
+
         symbol {
             display-name = "SYM";
             bindings = <
@@ -184,7 +212,7 @@
             display-name = "MGMT";
             bindings = <
    &none           &pc_mac &pc_win &phone &none &none            &none  &none        &kp C_BRI_DN &kp C_BRI_UP &none &kp C_SLEEP
-   &tog BASE_W     &none   &none   &none  &none &none            &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none &none
+   &tog BASE_W     &none   &none   &mac2  &ipad &none            &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none &none
    &none           &none   &none   &none  &none &none            &none  &none        &kp C_PP     &none        &none &mo DANGER
                                    &none  &none &none      &none &none &none
             >;
